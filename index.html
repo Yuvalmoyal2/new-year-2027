@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>2027, אקשן! | Yuvi.AI</title>
+<meta name="claude:search" content="Interactive 3D New Year 2027 greeting page in Hebrew by Yuvi.AI. Visitors browse four animated greeting cards, then build their own card from six scenes, write a greeting and send it with a personal link that opens the same card for the person who gets it.">
+<meta name="description" content="ארבע ברכות תלת ממדיות לשנת 2027 מ-Yuvi.AI, ומקום ליצור ולשלוח ברכה משלכם.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<meta property="og:site_name" content="Yuvi.AI">
+<meta property="og:title" content="2027, אקשן!">
+<meta property="og:description" content="מחכה כאן ברכה לשנה החדשה. לוחצים ופותחים.">
+<!-- אם הכתובת של האתר אחרת, מחליפים אותה בשתי השורות הבאות. בלי זה התמונה בוואטסאפ לא תופיע, וכל השאר יעבוד. -->
+<meta property="og:url" content="https://yuvalmoyal2.github.io/new-year-2027/">
+<meta property="og:image" content="https://yuvalmoyal2.github.io/new-year-2027/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#061215">
+<link rel="icon" type="image/png" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<link rel="preload" href="fonts/karantina-hebrew-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/fredoka-hebrew-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bars" aria-hidden="true"><i></i><i></i></div>
+<header class="top">
+  <a class="brand" href="https://www.instagram.com/yuvi.ai1" target="_blank" rel="noopener" aria-label="Yuvi.AI באינסטגרם"><img src="img/logo.webp" width="64" height="64" alt=""><span dir="ltr">Yuvi.AI</span></a>
+  <nav aria-label="בעמוד הזה"><a href="#mine">הברכות</a><a href="#course" class="toCourse">הקורס</a><a class="btn main" href="#make">לשלוח ברכה</a></nav>
+</header>
+<main>
+  <section class="act" id="received" hidden aria-labelledby="rTitle">
+    <div class="set" aria-hidden="true"><b class="beam"></b><b class="val"></b><b class="dr r"></b><b class="dr l"></b></div>
+    <div class="words">
+      <h1 id="rTitle">מחכה לך ברכה</h1>
+      <p class="lead">כרטיס אחד, במיוחד בשבילך. אפשר ללחוץ על דברים בתוכו.</p>
+      <div class="row"><button type="button" class="btn" data-zoom>להתקרב לברכה</button><a class="btn main" href="#make">לענות בברכה</a></div>
+      <a class="down" href="#mine">למטה מחכה עוד ברכה, מ-Yuvi.AI</a>
+      <p class="sr" id="rText"></p>
+    </div>
+    <div class="house"><div class="screen"><div class="stage" id="stR" data-slot="r"></div></div></div>
+    <div class="seats" aria-hidden="true"></div>
+  </section>
+
+  <section class="act" id="mine" aria-labelledby="mTitle">
+    <div class="set" aria-hidden="true"><b class="beam"></b><b class="val"></b><b class="dr r"></b><b class="dr l"></b></div>
+    <div class="words">
+      <h1 id="mTitle">2027, אקשן!</h1>
+      <p class="lead" id="mLead">ארבע ברכות ממני אליכם. אפשר לדפדף.</p>
+      <blockquote id="mQuote"></blockquote>
+      <div class="pager">
+        <button type="button" class="arrow" id="prev" aria-label="הברכה הקודמת"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        <div class="dots" id="dots"></div>
+        <button type="button" class="arrow" id="next" aria-label="הברכה הבאה"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      </div>
+      <a class="btn main" href="#make" id="mCta">ליצור ברכה משלי</a>
+    </div>
+    <div class="house"><div class="screen"><div class="stage" id="stM" data-slot="m"></div></div></div>
+    <div class="seats" aria-hidden="true"></div>
+  </section>
+
+  <div class="clap" aria-hidden="true"><i></i><i></i></div>
+
+  <section class="act" id="make" aria-labelledby="kTitle">
+    <div class="set" aria-hidden="true"><b class="beam"></b></div>
+    <div class="words">
+      <h2 id="kTitle">עכשיו תורכם לביים</h2>
+      <p class="lead">בוחרים סצנה, כותבים ברכה ושולחים. מי שמקבל את הקישור פותח בדיוק את הכרטיס הזה.</p>
+      <div class="reel" id="reel" role="group" aria-label="בחירת סצנה"></div>
+      <form id="form" autocomplete="off">
+        <label for="fTo">למי<input id="fTo" maxlength="24" placeholder="לתמר"></label>
+        <label for="fFrom">ממי<input id="fFrom" maxlength="24" placeholder="נועה"></label>
+        <label for="fMsg" class="wide"><span>הברכה <button type="button" class="idea" id="idea">תנו לי רעיון</button></span><textarea id="fMsg" maxlength="180" rows="3"></textarea></label>
+      </form>
+      <div class="send">
+        <a class="btn main" id="wa" target="_blank" rel="noopener">לשלוח בוואטסאפ</a>
+        <button type="button" class="btn" id="share" hidden>לשתף</button>
+        <button type="button" class="btn" id="copy">להעתיק קישור</button>
+        <a class="btn" id="peek" target="_blank" rel="noopener">לראות מה יתקבל</a>
+      </div>
+      <p class="note" id="say" role="status"></p>
+      <p class="small">הברכה נשמרת בתוך הקישור עצמו, ולא באתר.</p>
+    </div>
+    <div class="house"><div class="screen"><div class="stage" id="stK" data-slot="k"></div></div></div>
+  </section>
+
+  <section class="course toCourse" id="course" aria-labelledby="cTitle">
+    <div class="words">
+      <p class="ask" id="cAsk"></p>
+      <h2 id="cTitle"></h2>
+      <p class="lead" id="cText"></p>
+    </div>
+    <div class="show"><div class="stage" id="stC" data-slot="c"></div></div>
+    <ol class="meet" id="cReel" aria-label="המפגשים"></ol>
+    <div class="ticket2" id="cTicket">
+      <div class="left" id="cLeft"><b id="cNum"></b><span id="cDays"></span></div>
+      <dl id="cFacts"></dl>
+      <div class="go"><a class="btn main big" id="cGo" target="_blank" rel="noopener"></a><p id="cNote"></p></div>
+    </div>
+  </section>
+</main>
+<footer>
+  <a class="brand" href="https://www.instagram.com/yuvi.ai1" target="_blank" rel="noopener"><img src="img/logo.webp" width="132" height="132" alt="הלוגו של Yuvi.AI" loading="lazy"><span dir="ltr">Yuvi.AI</span></a>
+  <p class="end">סוף. שזו רק ההתחלה.</p>
+  <nav aria-label="קישורים"><a href="https://www.instagram.com/yuvi.ai1" class="ig" target="_blank" rel="noopener">אינסטגרם</a><a class="toCourse" id="fCourse" target="_blank" rel="noopener">הקורס</a><a href="#make">לשלוח ברכה</a></nav>
+</footer>
+
+<div id="live">
+  <canvas id="c"></canvas>
+  <video id="fb" hidden playsinline muted loop></video>
+  <div id="paper" hidden></div>
+  <div id="msg"><span>מדליקים את האורות</span></div>
+  <div id="hint"></div>
+  <button type="button" class="fl" id="again" hidden>שוב</button>
+  <button type="button" class="fl" id="snd" aria-pressed="false">צליל</button>
+</div>
+<template id="gateT"><div class="gate"><i></i><i></i><div class="ticket"><p id="gFrom"></p><button type="button" class="btn main" id="open">לפתוח את הברכה</button></div></div></template>
+<noscript><p class="noscript">כדי לראות את הברכה צריך להפעיל JavaScript בדפדפן.</p></noscript>
+<script src="greetings.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
