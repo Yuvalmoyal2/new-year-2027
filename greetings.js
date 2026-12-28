@@ -16,7 +16,7 @@ window.CARDS = {
   // אחרי התאריך ב-until הפרטים של המחזור (תאריכים, מחיר, מועד סגירה) נעלמים לבד, ונשאר רק הכפתור לעמוד הקורס.
   course: {
     show: true,
-    url: 'https://yuvi-ai-course.pages.dev/#s13',
+    url: 'https://yuvi-ai-course.pages.dev/?src=newyear#s13',
     until: '2027-01-24',
     ask: 'רוצים ליצור דברים כאלה בעצמכם?',
     title: 'מרעיון לסרטון ב-AI',
